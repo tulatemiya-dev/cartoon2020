@@ -1,0 +1,21 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.streamlit/
+storage/
+data csv/
+btcusd/storage/
+btcusd/data csv/
+btcusd/**/__pycache__/
+xauusd_bot/__pycache__/
+btcusd/btcusd_bot/__pycache__/
+*.log
+*.sqlite
+*.joblib

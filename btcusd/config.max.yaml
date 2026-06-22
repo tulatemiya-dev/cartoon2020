@@ -1,0 +1,35 @@
+﻿symbol: BTCUSD
+entry_timeframe: M5
+context_timeframes: [M15, H1]
+mode: backtest
+
+data:
+  M5: "data csv/BTCUSD_M5_mt5.csv"
+  M15: "data csv/BTCUSD_M15_mt5.csv"
+  H1: "data csv/BTCUSD_H1_mt5.csv"
+
+storage:
+  sqlite_path: "storage/btcusd_bot_max.sqlite"
+
+account:
+  starting_balance: 10000.0
+  risk_percent: 1.0
+  max_daily_loss_percent: 3.0
+  max_open_trades: 1
+
+execution:
+  min_agent_confidence: 0.58
+  min_stop_distance: 0.5
+  max_spread_points: 80
+  max_bars:
+
+strategies:
+  trend_following: true
+  mean_reversion_rsi: true
+  breakout: true
+  momentum_impulse: true
+  liquidity_sweep: true
+  session_strategy: true
+  news_risk_filter: true
+  fibonacci_retracement: true
+

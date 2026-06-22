@@ -1,0 +1,17 @@
+﻿[project]
+name = "btcusd-bot"
+version = "0.1.0"
+description = "Multi-strategy BTCUSD paper trading and backtesting system."
+requires-python = ">=3.11"
+dependencies = [
+  "pandas>=2.0",
+  "PyYAML>=6.0",
+  "streamlit>=1.30",
+  "scikit-learn>=1.4",
+  "joblib>=1.3",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+

@@ -1,0 +1,41 @@
+symbol: XAUUSD
+entry_timeframe: M5
+context_timeframes: [M15, H1]
+mode: backtest
+
+data:
+  M5: "data csv/XAUUSD-VIP_M5_202501220120_202606182355.csv"
+  M15: "data csv/XAUUSD-VIP_M15_202402202245_202606182345.csv"
+  H1: "data csv/XAUUSD-VIP_H1_202402202200_202606182300.csv"
+
+storage:
+  sqlite_path: "storage/xauusd_bot_max.sqlite"
+
+account:
+  starting_balance: 10000.0
+  risk_percent: 1.0
+  max_daily_loss_percent: 0.0
+  max_open_trades: 1
+
+execution:
+  min_agent_confidence: 0.58
+  min_stop_distance: 0.5
+  max_spread_points: 80
+  max_bars:
+
+strategies:
+  trend_following: true
+  mean_reversion_rsi: true
+  breakout: true
+  momentum_impulse: true
+  liquidity_sweep: true
+  session_strategy: true
+  news_risk_filter: true
+  fibonacci_retracement: true
+
+notifications:
+  telegram:
+    enabled: true
+    token_env: TELEGRAM_BOT_TOKEN
+    chat_id_env: TELEGRAM_CHAT_ID
+    min_level: info

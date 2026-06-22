@@ -1,0 +1,67 @@
+﻿symbol: BTCUSD
+entry_timeframe: M5
+context_timeframes: [M15, H1, H4, D1]
+mode: ml_native
+
+data:
+  M5: "data csv/BTCUSD_M5_mt5.csv"
+  M15: "data csv/BTCUSD_M15_mt5.csv"
+  H1: "data csv/BTCUSD_H1_mt5.csv"
+  H4: "data csv/BTCUSD_H4_mt5.csv"
+  D1: "data csv/BTCUSD_D1_mt5.csv"
+
+storage:
+  sqlite_path: "storage/btcusd_bot_native.sqlite"
+
+account:
+  starting_balance: 10000.0
+  risk_percent: 0.5
+  max_daily_loss_percent: 2.0
+  max_open_trades: 1
+
+execution:
+  min_agent_confidence: 0.62
+  min_stop_distance: 0.5
+  max_spread_points: 120
+  max_bars: 20000
+  commission_per_unit: 0.02
+  fixed_slippage: 0.03
+  atr_slippage_multiplier: 0.02
+  spread_cost_multiplier: 0.5
+  default_spread_price: 0.20
+  max_position_size: 100.0
+  max_notional: 250000.0
+  max_daily_trades: 8
+  max_consecutive_losses: 5
+  max_drawdown_percent: 20.0
+  fixed_reference_equity: 10000.0
+
+strategies:
+  trend_following: true
+  mean_reversion_rsi: true
+  breakout: true
+  momentum_impulse: true
+  liquidity_sweep: true
+  session_strategy: true
+  news_risk_filter: true
+  fibonacci_retracement: true
+
+ml:
+  dataset_path: "storage/ml_dataset_native.csv"
+  model_path: "storage/meta_agent_native.joblib"
+  model_type: "hist_gradient_boosting"
+  label_horizon_bars: 48
+  label_stop_atr: 1.2
+  label_target_atr: 1.8
+  min_train_rows: 1500
+  train_window_bars: 12000
+  test_window_bars: 3000
+  backtest_train_ratio: 0.70
+  probability_threshold: 0.62
+  threshold_sweep: [0.55, 0.60, 0.65, 0.70]
+  min_expected_r: 0.15
+  max_iter: 120
+  walk_forward_max_iter: 70
+  walk_forward_report_path: "storage/walk_forward_native_report.csv"
+  random_state: 42
+

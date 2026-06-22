@@ -1,0 +1,95 @@
+symbol: XAUUSD
+entry_timeframe: M5
+context_timeframes: [M15, H1]
+mode: ml
+
+data:
+  M5: "data csv/XAU_5m_data.csv"
+  M15: "data csv/XAU_15m_data.csv"
+  H1: "data csv/XAU_1h_data.csv"
+
+storage:
+  sqlite_path: "storage/xauusd_bot_ml.sqlite"
+
+account:
+  starting_balance: 10000.0
+  risk_percent: 0.75
+  max_daily_loss_percent: 0.0
+  max_open_trades: 1
+
+execution:
+  min_agent_confidence: 0.62
+  min_stop_distance: 0.5
+  max_spread_points: 80
+  max_bars: 30000
+  decision_support_risk:
+    block_warning_score: 0.95
+    size_scale_start: 0.65
+    min_size_scale: 0.40
+
+strategies:
+  trend_following: true
+  mean_reversion_rsi: true
+  breakout: true
+  momentum_impulse: true
+  liquidity_sweep: true
+  session_strategy: true
+  news_risk_filter: true
+  fibonacci_retracement: true
+
+ml:
+  dataset_path: "storage/ml_dataset.csv"
+  model_path: "storage/meta_agent.joblib"
+  scenario_output_dir: "storage/scenarios_ml"
+  scenario_mode: "real_plus_scenario"
+  scenario_max_share: 0.35
+  scenario_window_pre_bars: 260
+  scenario_window_post_bars: 120
+  scenario_stride_bars: 240
+  scenario_max_per_regime: 6
+  scenario_overlays: ["spread_shock", "volatility_shock", "wick_spike", "false_breakout", "low_liquidity_drift"]
+  scenario_overlay_strengths: [0.25, 0.45, 0.65]
+  model_type: "hist_gradient_boosting"
+  label_horizon_bars: 48
+  label_stop_atr: 1.2
+  label_target_atr: 1.8
+  min_train_rows: 1500
+  train_window_bars: 12000
+  test_window_bars: 3000
+  backtest_train_ratio: 0.70
+  probability_threshold: 0.58
+  threshold_sweep: [0.55, 0.58, 0.60, 0.65, 0.70]
+  min_expected_r: 0.10
+  max_iter: 120
+  walk_forward_max_iter: 70
+  random_state: 42
+
+notifications:
+  telegram:
+    enabled: true
+    token_env: TELEGRAM_BOT_TOKEN
+    chat_id_env: TELEGRAM_CHAT_ID
+    min_level: info
+
+llm:
+  enabled: true
+  model: "gpt-4.1-mini"
+  api_key_env: "OPENAI_API_KEY"
+  api_base: "https://api.openai.com/v1/responses"
+  timeout_seconds: 45
+  max_output_tokens: 800
+  retrieval_top_k: 5
+  rerank_top_n: 8
+  rerank_enabled: true
+  use_existing_wiki_for_backtest: true
+  decision_support_policy:
+    enabled: true
+    warning_threshold_multiplier: 0.06
+    supportive_threshold_credit: 0.08
+    warning_expected_r_penalty: 0.06
+    min_expected_r_floor: 0.10
+    session_threshold_adjustments:
+      asia: 0.00
+      london: 0.01
+      new_york: 0.00
+      after_hours: 0.03
